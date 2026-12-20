@@ -1,8 +1,21 @@
 use std::time::Instant;
 use std::time::{SystemTime, UNIX_EPOCH};
 use chrono::{Local, Datelike, Timelike};
+use std::fs;
 
-fn time_now() -> (i32, i32, i32, i32, i32){
+fn init_dir_files(){
+
+}
+
+struct Time {
+        minute: i32,
+        hour: i32,
+        day: i32,
+        month: i32,
+        year: i32,
+}
+
+fn time_now() -> Time{
     // returns (hour, minute, day, month, year)
     let elapsed: u64 = SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -12,18 +25,24 @@ fn time_now() -> (i32, i32, i32, i32, i32){
     let today = chrono::DateTime::from_timestamp(elapsed as i64, 0)
     .unwrap()
     .with_timezone(&Local);
-
-    return (today.hour() as i32, today.minute() as i32, today.day() as i32, today.month() as i32, today.year() as i32);
+    
+    return Time {
+        minute: today.minute() as i32,
+        hour: today.hour() as i32,
+        day: today.day() as i32,
+        month: today.month() as i32,
+        year: today.year() as i32,
+    }
 }
 
 
-fn main() {
-    let start = Instant::now();
+fn main(){
+    //let start = Instant::now();
     //let mut elapsed = start.elapsed().as_secs();
     
-    let time_now: (i32, i32, i32, i32, i32) = time_now();
+    let time_now: Time = time_now();
 
-    println!("Data: {}:{} {}/{}/{}", time_now.0, time_now.1, time_now.2, time_now.3, time_now.4);
+    println!("Data: {}:{} {}/{}/{}", time_now.hour, time_now.minute, time_now.day, time_now.month, time_now.year);
     
     
 
